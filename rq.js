@@ -19,7 +19,8 @@ render=function(){const r=R0.apply(this,arguments);try{paint()}catch(e){}return 
 window.rqO=()=>{
  if(!cart.length)return;
  const d=document.createElement('div');
- d.style.cssText='position:fixed;inset:0;background:#fff;z-index:99;overflow:auto;padding:12px';
+ const W=Math.min(innerWidth,(window.visualViewport||{}).width||innerWidth,screen.width||9999);
+ d.style.cssText='position:fixed;top:0;bottom:0;right:0;width:'+W+'px;max-width:100vw;background:#fff;z-index:99;overflow-x:hidden;overflow-y:auto;padding:12px';
  const n=cart.filter(hi).length;
  d.innerHTML=`<h2>راجع الفاتورة</h2>${n?`<p class="e">فيه ${n} صنف كميته 2 أو أكتر، اتأكد منها</p>`:''}<div class="c">${cart.map(x=>`<div class="it" style="${hi(x)?'background:#fee2e2;border-radius:8px':''}"><span>${esc(x.n)}<br><span class="mu">${m(x.p)} ج${x.k?' / كجم':''}</span></span><b>× ${x.q}</b></div>`).join('')}<div class="tot">${m(cart.reduce((s,x)=>s+x.q*x.p,0))} ج</div></div><div class="r"><button id="rqy">تأكيد</button><button id="rqn" class="sec">رجوع</button></div>`;
  document.body.appendChild(d);
