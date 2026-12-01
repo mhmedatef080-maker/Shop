@@ -1,11 +1,12 @@
 /* تلوين الكميات 2 أو أكتر + شاشة مراجعة قبل التأكيد */
 (function(){
 const hi=x=>!x.k&&+x.q>=2;
-const V0=vSell;
-vSell=function(){
- let h=V0();
- return h.replace('onclick="done()">تأكيد','onclick="rqO()">تأكيد');
-};
+let GO=0;
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('button[onclick="done()"]');
+ if(!b||GO||tab!='sell'||!cart.length)return;
+ e.preventDefault();e.stopPropagation();rqO();
+},true);
 function paint(){
  if(tab!='sell')return;
  cart.forEach((x,i)=>{
@@ -25,6 +26,6 @@ window.rqO=()=>{
  d.innerHTML=`<h2>راجع الفاتورة</h2>${n?`<p class="e">فيه ${n} صنف كميته 2 أو أكتر، اتأكد منها</p>`:''}<div class="c">${cart.map(x=>`<div class="it" style="${hi(x)?'background:#fee2e2;border-radius:8px':''}"><span>${esc(x.n)}<br><span class="mu">${m(x.p)} ج${x.k?' / كجم':''}</span></span><b>× ${x.q}</b></div>`).join('')}<div class="tot">${m(cart.reduce((s,x)=>s+x.q*x.p,0))} ج</div></div><div class="r"><button id="rqy">تأكيد</button><button id="rqn" class="sec">رجوع</button></div>`;
  document.body.appendChild(d);
  d.querySelector('#rqn').onclick=()=>d.remove();
- d.querySelector('#rqy').onclick=()=>{d.remove();done()};
+ d.querySelector('#rqy').onclick=()=>{d.remove();GO=1;try{done()}finally{GO=0}};
 };
 })();
