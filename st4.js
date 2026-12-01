@@ -8,7 +8,7 @@ list=function(){
  [...document.querySelectorAll('#l .p')].forEach((c,i)=>{
   const x=L[i];if(!x||!IM[x.id]||c.querySelector('.im'))return;
   const g=document.createElement('img');g.className='im';g.loading='lazy';g.src=B+x.id+'.jpg?v='+IM[x.id];
-  g.style.cssText='width:100%;max-height:170px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:6px';
+  g.style.cssText='width:100%;aspect-ratio:1/1;height:auto;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:6px';
   g.onerror=()=>g.remove();c.prepend(g);
  });
 };
