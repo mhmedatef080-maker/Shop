@@ -15,8 +15,17 @@ function paint(){
   if(r){r.style.background='#fee2e2';r.style.borderRight='4px solid #dc2626';r.style.borderRadius='8px'}
  });
 }
+function fix(){
+ if(tab!='sell'||!cart.length)return;
+ const a=$('#a'),c=a&&[...a.querySelectorAll('button')].find(b=>!b.id&&/^\s*تأكيد/.test(b.textContent));
+ if(!c)return;
+ let at=$('#hpb')||c;
+ if(!$('#hpb')&&window.hpPut){const b=document.createElement('button');b.id='hpb';b.className='sec';b.textContent='⏸ علّق الفاتورة';b.setAttribute('onclick','hpPut()');at.after(b);at=b}
+ if(ty=='sell'&&!$('#pqb')&&window.pqS&&!(window.PQC&&PQC())){const n=document.createElement('button');n.id='pqb';n.className='sec';n.textContent='إرسال للمركزي';n.onclick=pqS;at.after(n)}
+}
+window.rqFix=fix;
 const R0=render;
-render=function(){const r=R0.apply(this,arguments);try{paint()}catch(e){}return r};
+render=function(){const r=R0.apply(this,arguments);try{paint();fix()}catch(e){}return r};
 window.rqO=()=>{
  if(!cart.length)return;
  const d=document.createElement('div');
