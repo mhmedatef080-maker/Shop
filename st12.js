@@ -6,9 +6,10 @@ const P=[['home','🏠','الرئيسية'],['best','⭐','الأكثر مبيع
 if(!P.some(z=>z[0]==pg))pg='home';
 const dc=x=>x.sale&&x.old>x.price?Math.round((1-x.price/x.old)*100):0;
 const pr=x=>`<div class="rp"><b>${m(x.price)} ج</b>${dc(x)?` <s>${m(x.old)}</s>`:''}${x.unit=='k'?' / كيلو':''}</div>`;
+const prc=x=>x.bq?`<div class="rp" style="color:#b91c1c"><b>🔥 ${x.bq} ${x.unit=='k'?'كجم':'قطع'} بـ ${m(x.bp)} ج</b></div>`:pr(x);
 function card(x){
  const i=items().indexOf(x),o=opts(x),ok=o.some(z=>z.ok);
- return `<div class="rc" onclick="pdo(${i})"><div class="ri"><img loading="lazy" src="${B}${x.id}.jpg" onerror="this.remove()">${dc(x)?`<span class="rb">-${dc(x)}%</span>`:''}${ok&&o.length==1?`<button class="ra" onclick="event.stopPropagation();add(${i})">+</button>`:''}</div><div class="rn">${esc(x.name)}</div>${ok?pr(x):'<div class="out">غير متاح</div>'}</div>`;
+ return `<div class="rc" onclick="pdo(${i})"><div class="ri"><img loading="lazy" src="${B}${x.id}.jpg" onerror="this.remove()">${dc(x)?`<span class="rb">-${dc(x)}%</span>`:''}${ok&&o.length==1?`<button class="ra" onclick="event.stopPropagation();${x.bq?'addOffer':'add'}(${i})">+</button>`:''}</div><div class="rn">${esc(x.name)}</div>${ok?prc(x):'<div class="out">غير متاح</div>'}</div>`;
 }
 const grid=L=>'<div class="gr">'+L.map(card).join('')+'</div>';
 const hd=t=>`<h2 style="font-size:18px;margin:10px 2px 0">${t}</h2>`;
